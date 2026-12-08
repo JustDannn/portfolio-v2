@@ -1,14 +1,14 @@
 # Portfolio v2 — Handover
 
 _Written 2026-11-26. Source: a chat session where the old portfolio was reviewed and a rebuild was planned._
-_§1 updated 2026-12-08 after populating real CMS data, portrait, and project media. Sections 2–6 are the original plan; where they disagree with §1, §1 wins._
+_§1 updated 2026-12-08 after populating real CMS data, shipping to GitHub, and deploying live to `https://nurhamdani.me`. Sections 2–6 are the original plan; where they disagree with §1, §1 wins._
 
 ## 1. Status (as of 2026-12-08)
 
-The homepage, case-study routes, and CMS are built and **populated with real data** from GitHub (`JustDannn`), public Telkom University Surabaya / project records, and processed portrait/project assets.
+The homepage, case-study routes, and CMS are built, **populated with real data** from GitHub (`JustDannn`), LinkedIn, and live/local project captures, and **deployed live on Vercel at `https://nurhamdani.me`**.
 
 ### Stack (done)
-- Next.js **16.4.6** (App Router, Turbopack, `src/`, Cache Components), React **19.3**, TypeScript, ESLint, npm. **Not a git repo.**
+- Next.js **16.4.6** (App Router, Turbopack, `src/`, Cache Components), React **19.3**, TypeScript, ESLint, npm. Git repo: `https://github.com/JustDannn/portfolio-v2` (branch `main`).
 - Tailwind CSS **4.3.5** through `@tailwindcss/turbopack` (the Turbopack loader; no `as` option).
 - GSAP **3.15** with SplitText registered in `src/lib/gsap.ts`; Motion **14** (`src/components/providers/motion-provider.tsx`).
 - SCSS modules: start each with `@use "abstracts" as *` (`src/styles/abstracts/`).
@@ -63,13 +63,19 @@ The homepage, case-study routes, and CMS are built and **populated with real dat
 - Live/local capture notes: POTIK (`pojokstatistik-sby.telkomuniversity.ac.id`), LogBoard, TMD 2026, Capability Deck, `Student-Dashboard`, `it-helpdesk`, `PhotoboothWelpart26`, `PacificDataViz`, and `Zanify` were all captured directly from running instances; `CarbonIntensityResearch`, `Sigap_Saluran_YOLOV11`, `FireSpread`, `arimax-nn`, and `hyperbolic-market-risk` use real figures/plots from their code & CSVs. Cloned repos reside in `../` alongside `portfolio-v2`.
 - `services`: 4 published service packages (`price_from = null` until owner sets IDR pricing).
 - `experiences`: 8 published roles synced directly from the owner's logged-in LinkedIn profile.
-- Note on lint: `npx eslint src` passes with 0 errors; root `npm run lint` currently scans `.agents/**` and `.remember/**` because `eslint.config.mjs` only ignores `.claude/**`.
+
+### Deployment (done 2026-12-08)
+- GitHub repo: `https://github.com/JustDannn/portfolio-v2` (public, branch `main`).
+- Vercel project: `justdannns-projects/portfolio-v2` (`NEXT_PUBLIC_SUPABASE_URL` & `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` configured as Config vars across Production, Preview, and Development; production alias `https://portfolio-v2-justdannns-projects.vercel.app` / `https://portfolio-v2-xi-lime-66.vercel.app`).
+- Custom domain: `https://nurhamdani.me` attached and verified (`www.nurhamdani.me` → 308 redirect to `nurhamdani.me`, reassigned from `my-portfolio`; TLS certificates issued and verified cleanly with Namecheap DNS).
+- Tooling & ignores: updated `.gitignore` and added `.vercelignore` to exclude `.env.local`, `.playwright-mcp/`, `.remember/`, `.agents/`, and `.claude/`. Updated `eslint.config.mjs` `globalIgnores` to ignore `.agents/**` and `.remember/**`, so root `npm run lint` passes with 0 errors.
+- Note: `vercel git connect` reported missing GitHub repository access — enable Git auto-deploy from Vercel Dashboard (`Project Settings -> Git`) if automatic deploys on push are wanted.
 
 ### Next
 1. Owner to review and optionally fill in **WhatsApp number**, **resume URL**, and **IDR starting prices** (`/admin/settings`, `/admin/services`).
 2. Supply Clerk dev keys (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY`) if you want live screenshots captured for `Amaliah Learning Integrated` and published from draft.
 3. Confirm whether private repo case studies (`LogBoard`, `SIT-POTIK`, `FireSpread`) should stay public on the portfolio or have any metrics/screens adjusted.
-4. Run a final review of the deployed site and wire the production domain (`nurhamdani.me` or `justdannn.com`).
+4. Connect `JustDannn/portfolio-v2` under Vercel Dashboard `Project Settings -> Git` (optional, for auto-deploy on git push) and configure `nurhamdani.me` Supabase Auth redirect URLs if signing into `https://nurhamdani.me/admin` remotely.
 
 ### Working with the owner
 - They prefer "just go" and iterate visually from screenshots. They write in a mix of Indonesian and English.
