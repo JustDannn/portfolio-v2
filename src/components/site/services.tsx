@@ -611,18 +611,18 @@ function getMessyPose(itemId: string, idx: number, tick: number) {
 
 function getTabOffset(idx: number, total: number): { className: string; style?: React.CSSProperties } {
   if (total <= 1 || idx === 0) {
-    return { className: "ml-3 sm:ml-6" };
+    return { className: "" };
   }
   if (idx === total - 1) {
-    return { className: "ml-auto mr-3 sm:mr-6" };
+    return { className: "ml-auto" };
   }
   if (total === 4 && idx === 1) {
-    return { className: "ml-[18%] sm:ml-[24%]" };
+    return { className: "ml-[14%] sm:ml-[23%]" };
   }
   if (total === 4 && idx === 2) {
-    return { className: "ml-[36%] sm:ml-[48%]" };
+    return { className: "ml-[26%] sm:ml-[47%]" };
   }
-  const offsetPercent = Math.min(50, Math.max(14, Math.round((idx / (total - 1)) * 56)));
+  const offsetPercent = Math.min(46, Math.max(12, Math.round((idx / (total - 1)) * 52)));
   return { className: "", style: { marginLeft: `${offsetPercent}%` } };
 }
 
@@ -641,15 +641,16 @@ function TrapezoidTab({
     <div className="inline-flex max-w-full items-end">
       <svg
         viewBox="0 0 28 38"
+        preserveAspectRatio="none"
         aria-hidden
-        className="-mr-px h-[34px] w-[22px] shrink-0 sm:h-[38px] sm:w-[28px]"
+        className="-mr-px block h-[30px] w-[22px] shrink-0 sm:h-[38px] sm:w-[28px]"
       >
         <path d="M0,38 C6,38 9,35 12,29 L20,9 C22.5,3 25,0 28,0 L28,38 Z" fill={bg} />
       </svg>
 
       <span
         style={{ backgroundColor: bg }}
-        className="inline-flex h-[34px] min-w-0 items-center gap-2 px-2.5 sm:h-[38px] sm:px-3.5"
+        className="inline-flex h-[30px] min-w-0 items-center gap-1.5 px-2 sm:h-[38px] sm:gap-2 sm:px-3.5"
       >
         {inBrief ? (
           <span className="grid size-4 shrink-0 place-items-center rounded-full bg-dino text-paper" aria-hidden>
@@ -658,15 +659,16 @@ function TrapezoidTab({
         ) : (
           <span className={cn("size-2 shrink-0 rounded-full", dotClass)} aria-hidden />
         )}
-        <span className="truncate font-sans text-xs font-medium whitespace-nowrap text-ink sm:text-sm">
+        <span className="truncate font-sans text-[11px] font-medium whitespace-nowrap text-ink sm:text-sm">
           {label}
         </span>
       </span>
 
       <svg
         viewBox="0 0 28 38"
+        preserveAspectRatio="none"
         aria-hidden
-        className="-ml-px h-[34px] w-[22px] shrink-0 sm:h-[38px] sm:w-[28px]"
+        className="-ml-px block h-[30px] w-[22px] shrink-0 sm:h-[38px] sm:w-[28px]"
       >
         <path d="M0,0 C3,0 5.5,3 8,9 L16,29 C19,35 22,38 28,38 L0,38 Z" fill={bg} />
       </svg>
@@ -817,7 +819,7 @@ export function ServicesSection({
                     setHoveredId((prev) => (prev === service.id ? null : prev));
                     setSuppressHoverId((prev) => (prev === service.id ? null : prev));
                   }}
-                  className={cn("relative", idx > 0 && "-mt-[60px] sm:-mt-[74px]")}
+                  className={cn("relative", idx > 0 && "-mt-[44px] sm:-mt-[74px]")}
                 >
                   <motion.div
                     animate={{ y: shouldPeek ? -10 : 0 }}
@@ -842,8 +844,8 @@ export function ServicesSection({
                       data-cursor-accent={theme.cursorAccent}
                       className="relative z-10 block w-full text-left"
                     >
-                      <div className="flex w-full items-end">
-                        <div className={cn("inline-flex max-w-[82%] sm:max-w-[55%]", tabOffset.className)} style={tabOffset.style}>
+                      <div className="relative z-10 flex w-full items-end px-5 sm:px-6">
+                        <div className={cn("inline-flex max-w-full sm:max-w-[55%]", tabOffset.className)} style={tabOffset.style}>
                           <TrapezoidTab
                             bg={theme.bg}
                             dotClass={theme.dotClass}
@@ -858,14 +860,14 @@ export function ServicesSection({
                         style={{ backgroundColor: theme.bg }}
                         className={cn(
                           styles.folderBody,
-                          "flex flex-wrap items-center justify-between gap-4 rounded-t-[1.25rem] px-5 pt-4 pb-3 sm:rounded-t-[1.5rem] sm:px-8 sm:pt-5 sm:pb-3.5",
+                          "flex flex-nowrap items-start justify-between gap-3 rounded-t-[1.25rem] px-4 pt-3.5 pb-2.5 sm:items-center sm:gap-4 sm:rounded-t-[1.5rem] sm:px-8 sm:pt-5 sm:pb-3.5",
                         )}
                       >
-                        <h3 className="font-display text-2xl leading-none text-ink uppercase sm:text-3xl lg:text-[2.25rem]">
+                        <h3 className="min-w-0 flex-1 text-balance font-display text-[1.375rem] leading-[1.02] text-ink uppercase sm:text-3xl sm:leading-none lg:text-[2.25rem]">
                           {service.title}
                         </h3>
 
-                        <span className="inline-flex items-center gap-2 text-xs font-medium text-ink-soft sm:text-sm">
+                        <span className="mt-0.5 inline-flex shrink-0 items-center gap-2 text-xs font-medium text-ink-soft sm:mt-0 sm:text-sm">
                           {inBrief ? (
                             <span className="inline-flex items-center gap-1.5 text-dino">
                               <CheckIcon className="size-4" aria-hidden />
@@ -908,7 +910,7 @@ export function ServicesSection({
                               duration: reduce ? 0 : 0.24,
                               ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="px-3 pt-2 pb-4 sm:px-6 sm:pt-3 sm:pb-6"
+                            className="px-2.5 pt-1.5 pb-3 sm:px-6 sm:pt-3 sm:pb-6"
                           >
                             <div
                               data-folder-paper
@@ -917,7 +919,7 @@ export function ServicesSection({
                               data-cursor-accent={theme.cursorAccent}
                               className={cn(
                                 styles.paperSheetShadow,
-                                "rounded-t-[1.15rem] rounded-b-[0.75rem] bg-[#fbfaf7] p-5 text-ink sm:p-8 lg:p-10",
+                                "rounded-t-[1.15rem] rounded-b-[0.75rem] bg-[#fbfaf7] p-4 text-ink sm:p-8 lg:p-10",
                               )}
                             >
                               <div className="flex items-start justify-between gap-4">
@@ -938,7 +940,7 @@ export function ServicesSection({
                                 </button>
                               </div>
 
-                              <div className="mt-7 grid gap-7 lg:grid-cols-12 lg:items-end">
+                              <div className="mt-5 grid gap-6 sm:mt-7 sm:gap-7 lg:grid-cols-12 lg:items-end">
                                 <div className="lg:col-span-7">
                                   {service.features.length > 0 && (
                                     <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
@@ -1006,7 +1008,7 @@ export function ServicesSection({
                     <div
                       aria-hidden
                       style={{ backgroundColor: theme.bg }}
-                      className={cn("-mt-px w-full", isLast ? "h-[36px] sm:h-[42px]" : "h-[76px] sm:h-[88px]")}
+                      className={cn("-mt-px w-full", isLast ? "h-[32px] sm:h-[42px]" : "h-[54px] sm:h-[88px]")}
                     />
                   </motion.div>
                 </motion.div>
@@ -1017,16 +1019,21 @@ export function ServicesSection({
             <div
               data-binder-lip
               data-cursor-theme="dark"
-              className="relative z-50 -mt-[28px] flex flex-wrap items-center justify-between gap-3 rounded-t-[0.75rem] rounded-b-[1.5rem] bg-ink px-5 py-4 text-paper sm:-mt-[32px] sm:px-8 sm:py-5"
+              className="relative z-50 -mt-[24px] flex flex-wrap items-center justify-between gap-3 rounded-t-[0.75rem] rounded-b-[1.5rem] bg-ink px-4 py-3.5 text-paper sm:-mt-[32px] sm:px-8 sm:py-5"
             >
               <span className="font-display text-lg tracking-wide uppercase sm:text-xl">
                 {openService ? openService.title : `${serviceList.length} services inside`}
               </span>
 
               <span className="text-xs text-paper/75 sm:text-sm">
-                {selectedServices.length > 0
-                  ? `${selectedServices.length} in brief`
-                  : "Click any folder to pull out details"}
+                {selectedServices.length > 0 ? (
+                  `${selectedServices.length} in brief`
+                ) : (
+                  <>
+                    <span className="sm:hidden">Tap a folder for details</span>
+                    <span className="hidden sm:inline">Click any folder to pull out details</span>
+                  </>
+                )}
               </span>
             </div>
           </div>
