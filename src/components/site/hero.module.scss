@@ -1,0 +1,27 @@
+@use "abstracts" as *;
+
+// Portrait frame. Phone: a symmetric arch. Desktop: the Figma shape,
+// a deep sweep on the bottom-left and a tighter curve bottom-right.
+// Symmetric arch: both bottom corners share one radius, and the horizontal
+// radii add up to 100%, so the bottom is one even curve with no flat stretch.
+.arch {
+  border-radius: 0 0 50% 50% / 0 0 40% 40%;
+}
+
+// Mask for one headline line: the intro slides the inner text up from
+// below. Extra room keeps italic overhang and descenders from clipping.
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.12em 0.08em 0;
+  margin: 0 -0.12em -0.08em 0;
+}
+
+.lineInner {
+  display: block;
+}
+
+// One letter of the headline after SplitText, so it can boil and pop.
+.char {
+  display: inline-block;
+}

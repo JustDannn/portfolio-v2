@@ -1,0 +1,11 @@
+// Sass helpers only: no CSS output. Pull into any .scss file with:
+//   @use "abstracts" as *;
+// (resolved through sassOptions.loadPaths in next.config.ts)
+//
+// Colors, fonts and spacing live in src/app/globals.css (one source of truth).
+// Read them in SCSS as CSS variables. Careful: Tailwind only outputs a theme
+// variable (--color-*) if some utility uses it, and `@theme inline` outputs
+// none. So in SCSS use the plain :root vars (var(--foreground)), or declare
+// tokens SCSS needs under `@theme static`, which always outputs them.
+@forward "breakpoints";
+@forward "mixins";

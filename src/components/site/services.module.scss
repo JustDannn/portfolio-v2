@@ -1,0 +1,27 @@
+@use "abstracts" as *;
+
+.section {
+  position: relative;
+  overflow-x: clip;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.folderCardShadow {
+  filter: drop-shadow(0 -6px 14px rgba(36, 32, 30, 0.09));
+}
+
+.paperSheetShadow {
+  box-shadow:
+    0 -10px 28px -12px rgba(36, 32, 30, 0.18),
+    0 4px 14px -8px rgba(36, 32, 30, 0.1);
+}
+
+.folderBody {
+  margin-top: -1px;
+}
+
+.briefStub {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}

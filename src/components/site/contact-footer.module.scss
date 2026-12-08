@@ -1,0 +1,13 @@
+@use "abstracts" as *;
+
+.contactSection {
+  position: relative;
+  overflow-x: clip;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.footer {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}

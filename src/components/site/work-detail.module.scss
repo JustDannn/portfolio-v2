@@ -1,0 +1,27 @@
+@use "abstracts" as *;
+
+.page {
+  min-height: 100dvh;
+  background-color: #f6f6f4;
+  color: #171615;
+}
+
+.mediaFrame {
+  transition: opacity 180ms ease;
+
+  @include hover {
+    &:hover {
+      opacity: 0.94;
+    }
+  }
+}
+
+.swatchTile {
+  transition: transform 180ms ease;
+
+  @include hover {
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}

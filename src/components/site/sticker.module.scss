@@ -1,0 +1,34 @@
+@use "abstracts" as *;
+
+// One full tic + tac. Each pose holds for half of this.
+$cycle: 1s;
+
+// Stop-motion "tic, tac": the sticker snaps between two poses.
+// steps(1) holds each pose, then jumps, no tweening, so it reads like a
+// low-fps hand-made animation (or a clock's second hand).
+@keyframes tick {
+  0% {
+    rotate: calc(var(--swing) * -1);
+  }
+  50%,
+  100% {
+    rotate: var(--swing);
+  }
+}
+
+.tick {
+  @include motion-ok {
+    // Starts only after the hero intro has finished: HeroStage sets
+    // data-intro-done on the hero when its timeline completes.
+    :global([data-intro-done]) & {
+      animation: tick $cycle steps(1, end) var(--tick-delay, 0s) infinite;
+    }
+  }
+}
+
+// Plays on the other beat, so neighbours alternate: tic / tac. Passed as a
+// variable because the `animation` shorthand above would reset a plain
+// animation-delay (and its selector is more specific than this one).
+.offbeat {
+  --tick-delay: #{-($cycle * 0.5)};
+}

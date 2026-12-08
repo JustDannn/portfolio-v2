@@ -1,0 +1,28 @@
+@use "sass:map";
+@use "breakpoints" as *;
+
+// Mobile-first media query: @include up(md) { ... }
+@mixin up($bp) {
+  @if not map.has-key($breakpoints, $bp) {
+    @error "Unknown breakpoint `#{$bp}`. Use one of: #{map.keys($breakpoints)}";
+  }
+  @media (width >= map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+// Only animate for people who haven't asked for reduced motion.
+@mixin motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+// Hover styles only on devices that really hover (no sticky hover on phones).
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}

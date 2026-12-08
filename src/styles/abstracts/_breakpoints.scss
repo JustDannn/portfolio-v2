@@ -1,0 +1,9 @@
+// Same values as Tailwind v4's default breakpoints (sm/md/lg/xl/2xl),
+// so `@include up(md)` here and `md:` in a className agree.
+$breakpoints: (
+  sm: 40rem,
+  md: 48rem,
+  lg: 64rem,
+  xl: 80rem,
+  2xl: 96rem,
+);

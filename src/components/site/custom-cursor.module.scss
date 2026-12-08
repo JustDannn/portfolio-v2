@@ -1,0 +1,29 @@
+@use "abstracts" as *;
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stickerShadow {
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.stickerShadowDark {
+  box-shadow: 3px 3px 0 var(--color-paper);
+}
+
+@keyframes spinStep {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.boilRing {
+  @include motion-ok {
+    animation: spinStep 2.4s steps(8, end) infinite;
+  }
+}

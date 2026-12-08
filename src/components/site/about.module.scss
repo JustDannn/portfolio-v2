@@ -1,0 +1,16 @@
+@use "abstracts" as *;
+
+.section {
+  position: relative;
+  overflow-x: clip;
+  background-color: #f5f4ef;
+  color: var(--color-ink);
+}
+
+.noteShadow {
+  box-shadow: 0 10px 26px -14px rgba(36, 32, 30, 0.16);
+}
+
+.expRow {
+  transition: background-color 180ms ease;
+}

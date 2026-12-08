@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Don't scan Claude Code skill docs for class names. */
+@source not "../../.claude";
+
+/* Palette: paper + ink from the Figma frame, accents from the sticker art. */
+@theme {
+  --color-paper: #deddd8;
+  --color-paper-deep: #d2d1cb;
+  --color-ink: #24201e;
+  --color-ink-soft: #5a5551;
+  --color-dino: #1e9a64;
+  --color-bulb: #fbc604;
+  --color-cobalt: #2953a7;
+  --color-violet: #5c59ed;
+  --color-blush: #ffade3;
+  --color-sky: #098af5;
+}
+
+@theme inline {
+  --font-display: var(--font-anton);
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-geist-sans);
+}
+
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-bulb);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-violet);
+  outline-offset: 3px;
+}
+
+/* Set by an inline script before first paint when motion is allowed, so
+   elements the intro animates don't flash in their final state first. */
+@media (prefers-reduced-motion: no-preference) {
+  .anim [data-intro] {
+    visibility: hidden;
+  }
+}
+
+/* Hide the OS cursor only while the custom cursor is active on fine-pointer
+   devices with motion allowed. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
